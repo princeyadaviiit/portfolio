@@ -1,7 +1,43 @@
-import { Mail, Linkedin, MapPin, Send } from 'lucide-react';
+import { useRef, useState } from 'react';
+import emailjs from '@emailjs/browser';
+import { Mail, Linkedin, MapPin, Send, Loader2, CheckCircle2, XCircle } from 'lucide-react';
 import './Contact.css';
 
 const Contact = () => {
+    const formRef = useRef();
+    const [loading, setLoading] = useState(false);
+    const [status, setStatus] = useState(null); // 'success' | 'error' | null
+
+    const sendEmail = (e) => {
+        e.preventDefault();
+        setLoading(true);
+        setStatus(null);
+
+        // Environment variables from .env file or Netlify dashboard
+        const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+        const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+        const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+        emailjs
+            .sendForm(SERVICE_ID, TEMPLATE_ID, formRef.current, {
+                publicKey: PUBLIC_KEY,
+            })
+            .then(
+                () => {
+                    setLoading(false);
+                    setStatus('success');
+                    formRef.current.reset();
+                    // Clear success message after 5 seconds
+                    setTimeout(() => setStatus(null), 5000);
+                },
+                (error) => {
+                    setLoading(false);
+                    setStatus('error');
+                    console.error('FAILED...', error.text);
+                },
+            );
+    };
+
     return (
         <section id="contact" className="section contact-section">
             <div className="container">
@@ -39,19 +75,38 @@ const Contact = () => {
                         </div>
                     </div>
 
-                    <form className="contact-form" onSubmit={(e) => e.preventDefault()}>
+                    <form ref={formRef} className="contact-form" onSubmit={sendEmail}>
                         <div className="form-group">
-                            <input type="text" placeholder="Your Name" required />
+                            <label htmlFor="user_name" style={{ display: 'none' }}>Name</label>
+                            <input type="text" name="user_name" placeholder="Your Name" required />
                         </div>
                         <div className="form-group">
-                            <input type="email" placeholder="Your Email" required />
+                            <label htmlFor="user_email" style={{ display: 'none' }}>Email</label>
+                            <input type="email" name="user_email" placeholder="Your Email" required />
                         </div>
                         <div className="form-group">
-                            <textarea placeholder="Your Message" rows="5" required></textarea>
+                            <label htmlFor="message" style={{ display: 'none' }}>Message</label>
+                            <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
                         </div>
-                        <button type="submit" className="btn btn-primary submit-btn">
-                            Send Message <Send size={18} />
+
+                        <button type="submit" className="btn btn-primary submit-btn" disabled={loading}>
+                            {loading ? (
+                                <>Sending... <Loader2 size={18} className="animate-spin" /></>
+                            ) : (
+                                <>Send Message <Send size={18} /></>
+                            )}
                         </button>
+
+                        {status === 'success' && (
+                            <p className="status-msg success">
+                                <CheckCircle2 size={18} /> Message sent successfully!
+                            </p>
+                        )}
+                        {status === 'error' && (
+                            <p className="status-msg error">
+                                <XCircle size={18} /> Failed to send. Please try again or email directly.
+                            </p>
+                        )}
                     </form>
                 </div>
 
