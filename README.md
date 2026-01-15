@@ -1,16 +1,77 @@
-# React + Vite
+# 🚀 Personal Portfolio Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive personal portfolio website built to showcase my projects, technical skills, hackathon experience, and journey as a Computer Science & Engineering undergraduate.
 
-Currently, two official plugins are available:
+🔗 **Live Demo:** [Your Live Site Link Here]  
+📁 **GitHub Repo:** [This Repository]
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 👋 About Me
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Hi, I’m **Prince Yadav**, a B.Tech Computer Science & Engineering student at **IIIT Bhopal (Expected 2029)**.  
+I’m passionate about **full-stack web development**, **AI integration**, and building **social-impact tech products**. I enjoy working in hackathons and collaborative environments where ideas turn into real-world solutions.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🛠 Tech Stack
+
+### Frontend
+- HTML5, CSS3, JavaScript
+- React.js
+- Bootstrap
+
+### Backend & APIs
+- Node.js
+- Express.js
+- REST APIs
+
+### AI & Cloud
+- Google Generative AI API
+- AI Integration
+- Netlify / Render Deployment
+
+### Tools
+- Git & GitHub
+- VS Code
+- Postman
+
+---
+
+## ✨ Features
+
+- ⚡ Modern and responsive UI (mobile-first design)
+- 🧩 Clean section-based layout (Home, About, Skills, Projects, Contact)
+- 🚀 Fast load times and optimized performance
+- 🌙 Developer-friendly design with smooth animations
+- 📱 Fully responsive across devices
+- 🔗 Direct links to GitHub, LinkedIn, and live projects
+
+---
+
+## 📂 Featured Projects
+
+### **EmpowHer AI**
+- Intelligent digital health assistant built during **Ideathon 2025 (IEEE MANIT)**
+- Uses **Google Generative AI** for personalized health insights
+- Features symptom tracking, doctor directory, appointment system, and secure community forum
+- Role: **Team Lead**
+
+### **LexiVisual**
+- AI-powered learning platform for children with dyslexia
+- Built at **UDBHAV 2025 (Inter-IIIT Hackathon)**
+- Adaptive exercises, multisensory learning, and gamified progress tracking
+- Role: **AI Integration Lead**
+
+### **Personal Portfolio Website**
+- Designed and developed using **React**
+- Deployed on **Netlify**
+- Optimized for performance and responsiveness
+
+---
+
+## 📸 Screenshots
+
+_Add screenshots of your website here to make the repo more attractive._
+
+
