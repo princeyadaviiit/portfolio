@@ -34,7 +34,7 @@ const Experience = () => {
                             <div className="timeline-item">
                                 <div className="timeline-dot"></div>
                                 <div className="timeline-content">
-                                    <span className="timeline-date">2024</span>
+                                    <span className="timeline-date">2025</span>
                                     <h4>Qualified Inter-IIIT Hackathon</h4>
                                     <p>Internal Round at IIIT Bhopal</p>
                                 </div>
