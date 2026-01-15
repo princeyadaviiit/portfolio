@@ -1,0 +1,125 @@
+.experience-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+}
+
+.col-title {
+    font-size: 1.75rem;
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-weight: 700;
+}
+
+.col-icon {
+    color: var(--primary);
+    background: #EEF2FF;
+    padding: 8px;
+    border-radius: 12px;
+    width: 44px;
+    height: 44px;
+}
+
+/* Timeline */
+.timeline {
+    border-left: 2px solid #E5E7EB;
+    /* Lighter timeline line */
+    padding-left: 2.5rem;
+    position: relative;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -3.15rem;
+    /* adjusted for padding + border width */
+    top: 0.2rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    background: white;
+    border: 3px solid var(--primary);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px #EEF2FF;
+    /* Ring effect */
+}
+
+.timeline-content h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.timeline-date {
+    display: inline-block;
+    font-size: 0.85rem;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    background: #EEF2FF;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.timeline-content p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+/* Leadership Cards */
+.leadership-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.l-card {
+    background: white;
+    padding: 1.75rem;
+    border-radius: 16px;
+    border-left: 5px solid var(--secondary);
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid #f3f4f6;
+    border-left-width: 5px;
+    /* Ensure left border override stays */
+    border-left-color: var(--secondary);
+}
+
+.l-card:hover {
+    transform: translateX(8px);
+    box-shadow: var(--shadow-md);
+    border-top-color: #e5e7eb;
+    /* Subtle border change on other sides */
+    border-right-color: #e5e7eb;
+    border-bottom-color: #e5e7eb;
+}
+
+.l-card h4 {
+    font-size: 1.15rem;
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+}
+
+.l-card p {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .experience-grid {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+    }
+}
