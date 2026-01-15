@@ -7,6 +7,7 @@ const Contact = () => {
     const formRef = useRef();
     const [loading, setLoading] = useState(false);
     const [status, setStatus] = useState(null); // 'success' | 'error' | null
+    const [errorMessage, setErrorMessage] = useState("");
 
     const sendEmail = (e) => {
         e.preventDefault();
@@ -17,6 +18,13 @@ const Contact = () => {
         const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
         const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
         const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+        if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
+            console.error("EmailJS Env Vars missing:", { SERVICE_ID, TEMPLATE_ID, PUBLIC_KEY });
+            alert("Configuration missing! If you just added the .env file, please RESTART the dev server (Ctrl+C then npm run dev).");
+            setLoading(false);
+            return;
+        }
 
         emailjs
             .sendForm(SERVICE_ID, TEMPLATE_ID, formRef.current, {
@@ -33,6 +41,7 @@ const Contact = () => {
                 (error) => {
                     setLoading(false);
                     setStatus('error');
+                    setErrorMessage(error.text || "Unknown error");
                     console.error('FAILED...', error.text);
                 },
             );
@@ -104,7 +113,7 @@ const Contact = () => {
                         )}
                         {status === 'error' && (
                             <p className="status-msg error">
-                                <XCircle size={18} /> Failed to send. Please try again or email directly.
+                                <XCircle size={18} /> Failed to send: {errorMessage || "Please try again or email directly."}
                             </p>
                         )}
                     </form>
