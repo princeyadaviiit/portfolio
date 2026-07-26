@@ -54,7 +54,7 @@ const Hero = () => {
                     transition={{ duration: 0.5, delay: 0.2 }}
                 >
                     <div className="glow-effect"></div>
-                    <img src="/avatar.jpg" alt="Prince Yadav Avatar" className="hero-avatar" />
+                    <img src="/prince-photo.jpg" alt="Prince Yadav" className="hero-avatar" />
                 </motion.div>
             </div>
 

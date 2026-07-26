@@ -24,3 +24,7 @@ dist-ssr
 *.sw?
 
 .env
+
+# Claude Code files
+CLAUDE.md
+.claude/

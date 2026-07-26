@@ -1,3 +1,7 @@
+.experience-section {
+    background: var(--bg-secondary);
+}
+
 .experience-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -11,11 +15,12 @@
     align-items: center;
     gap: 1rem;
     font-weight: 700;
+    color: var(--text-primary);
 }
 
 .col-icon {
-    color: var(--primary);
-    background: #EEF2FF;
+    color: var(--accent-primary);
+    background: rgba(59, 130, 246, 0.1);
     padding: 8px;
     border-radius: 12px;
     width: 44px;
@@ -24,8 +29,7 @@
 
 /* Timeline */
 .timeline {
-    border-left: 2px solid #E5E7EB;
-    /* Lighter timeline line */
+    border-left: 2px solid var(--border-color);
     padding-left: 2.5rem;
     position: relative;
 }
@@ -33,24 +37,33 @@
 .timeline-item {
     position: relative;
     margin-bottom: 3rem;
+    transition: var(--transition-base);
 }
 
 .timeline-item:last-child {
     margin-bottom: 0;
 }
 
+.timeline-item:hover {
+    transform: translateX(5px);
+}
+
 .timeline-dot {
     position: absolute;
     left: -3.15rem;
-    /* adjusted for padding + border width */
     top: 0.2rem;
     width: 1.25rem;
     height: 1.25rem;
-    background: white;
-    border: 3px solid var(--primary);
+    background: var(--bg-secondary);
+    border: 3px solid var(--accent-primary);
     border-radius: 50%;
-    box-shadow: 0 0 0 4px #EEF2FF;
-    /* Ring effect */
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    transition: var(--transition-base);
+}
+
+.timeline-item:hover .timeline-dot {
+    box-shadow: 0 0 0 8px rgba(59, 130, 246, 0.15);
+    transform: scale(1.2);
 }
 
 .timeline-content h4 {
@@ -63,17 +76,19 @@
 .timeline-date {
     display: inline-block;
     font-size: 0.85rem;
-    color: var(--primary);
+    color: var(--accent-primary);
     margin-bottom: 0.5rem;
     font-weight: 600;
-    background: #EEF2FF;
-    padding: 2px 8px;
-    border-radius: 4px;
+    background: rgba(59, 130, 246, 0.1);
+    padding: 4px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(59, 130, 246, 0.2);
 }
 
 .timeline-content p {
-    color: var(--text-secondary);
+    color: var(--text-muted);
     font-size: 1rem;
+    line-height: 1.6;
 }
 
 /* Leadership Cards */
@@ -84,36 +99,64 @@
 }
 
 .l-card {
-    background: white;
+    background: var(--bg-primary);
     padding: 1.75rem;
     border-radius: 16px;
-    border-left: 5px solid var(--secondary);
-    transition: var(--transition);
+    border: 1px solid var(--border-color);
+    transition: var(--transition-base);
     box-shadow: var(--shadow-sm);
-    border: 1px solid #f3f4f6;
-    border-left-width: 5px;
-    /* Ensure left border override stays */
-    border-left-color: var(--secondary);
+    position: relative;
+    overflow: hidden;
+}
+
+.l-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--accent-secondary);
+    transition: var(--transition-base);
+}
+
+.l-card:hover::before {
+    width: 100%;
+    opacity: 0.05;
 }
 
 .l-card:hover {
     transform: translateX(8px);
-    box-shadow: var(--shadow-md);
-    border-top-color: #e5e7eb;
-    /* Subtle border change on other sides */
-    border-right-color: #e5e7eb;
-    border-bottom-color: #e5e7eb;
+    box-shadow: var(--shadow-lg);
+    border-color: var(--accent-primary);
+}
+
+.l-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.l-icon {
+    color: var(--accent-primary);
+    background: rgba(59, 130, 246, 0.1);
+    padding: 10px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .l-card h4 {
     font-size: 1.15rem;
-    margin-bottom: 0.75rem;
     font-weight: 700;
+    color: var(--text-primary);
 }
 
 .l-card p {
     font-size: 1rem;
-    color: var(--text-secondary);
+    color: var(--text-muted);
     line-height: 1.6;
 }
 
